@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical English MCQ Assessment - Compact Edition</title>
+    <style>
+        :root {
+            --primary-blue: #0056b3; 
+            --secondary-blue: #e3f2fd;
+            --success-green: #1e7e34; 
+            --danger-red: #bd2130; 
+            --neutral-gray: #f0f0f0;
+            --text-dark: #000000; 
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.2s ease;
+        }
+
+        html {
+            font-size: 18px; 
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-main);
+            background: linear-gradient(135deg, #ffffff 0%, #bbdefb 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--text-dark);
+            font-weight: 500; 
+        }
+
+        /* Compact Header */
+        header {
+            background: white;
+            padding: 0.4rem 1.5rem;
+            box-shadow: 0 0.1rem 0.5rem rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        h1 {
+            font-size: 1.3rem;
+            font-weight: 300; /* Thin title as requested */
+            margin: 0;
+            color: var(--primary-blue);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-weight: 300; /* Thin section titles */
+            font-size: 1.6rem;
+            border-bottom: 2px solid var(--primary-blue);
+            padding-bottom: 0.3rem;
+            margin: 0.5rem 0 1.5rem 0;
+            color: var(--primary-blue);
+        }
+
+        .controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Compact Layout */
+        .container {
+            display: flex;
+            flex: 1;
+            position: relative;
+        }
+
+        #sidebar {
+            width: 16rem; /* Narrower sidebar */
+            background: rgba(255, 255, 255, 0.97);
+            border-right: 1px solid #ccc;
+            padding: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        #sidebar.hidden { display: none; }
+
+        .main-content {
+            flex: 1;
+            padding: 1rem 1.5rem; /* Reduced padding */
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* Smaller Tab Buttons */
+        .tab-btn {
+            padding: 0.6rem 0.8rem;
+            border: none;
+            background: white;
+            text-align: left;
+            border-radius: 0.4rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border: 1px solid transparent;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            color: #333;
+        }
+
+        .tab-btn:hover {
+            transform: scale(1.03);
+            background: var(--secondary-blue);
+            border-color: var(--primary-blue);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-blue);
+            color: white;
+            box-shadow: 0 3px 6px rgba(0,86,179,0.2);
+        }
+
+        /* Selection Screen */
+        .selection-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        .selection-grid {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .choice-btn {
+            width: 10rem;
+            height: 10rem;
+            border-radius: 1.5rem;
+            border: 3px solid #fff;
+            background: var(--success-green);
+            color: white;
+            font-size: 3rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0.8rem 1.5rem rgba(0,0,0,0.15);
+        }
+
+        .choice-btn span {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-top: 0.3rem;
+            text-transform: uppercase;
+        }
+
+        .choice-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Compact MCQ Card */
+        .question-card {
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.8rem;
+            margin-bottom: 1rem; /* Lower spacing between questions */
+            box-shadow: 0 0.3rem 1rem rgba(0,0,0,0.05);
+            border-left: 0.5rem solid var(--primary-blue);
+        }
+
+        .question-card:hover {
+            transform: scale(1.005);
+            box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,0.1);
+        }
+
+        .question-text {
+            font-size: 1.4rem; /* Balanced large font */
+            font-weight: 800; 
+            margin-bottom: 0.8rem;
+            line-height: 1.25;
+            color: var(--text-dark);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem; /* Tight options gap */
+        }
+
+        @media (max-width: 900px) {
+            .options-grid { grid-template-columns: 1fr; }
+        }
+
+        .option-btn {
+            padding: 0.7rem 1rem;
+            border: 2px solid #ddd;
+            background: var(--neutral-gray);
+            border-radius: 0.6rem;
+            cursor: pointer;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-align: left;
+            color: #222;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            transform: scale(1.02);
+            border-color: var(--primary-blue);
+            background-color: #fff;
+        }
+
+        .option-btn.correct {
+            background-color: #c3e6cb !important;
+            border-color: var(--success-green) !important;
+            color: #155724 !important;
+            font-weight: 900;
+        }
+
+        .option-btn.incorrect {
+            background-color: #f5c6cb !important;
+            border-color: var(--danger-red) !important;
+            color: #721c24 !important;
+            font-weight: 900;
+        }
+
+        /* Action Buttons */
+        .btn {
+            padding: 0.4rem 1rem;
+            border: none;
+            border-radius: 0.4rem;
+            cursor: pointer;
+            font-weight: 800;
+            color: white;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .btn-blue { background-color: var(--primary-blue); }
+        .btn-red { background-color: var(--danger-red); }
+        .btn-green { background-color: var(--success-green); }
+
+        .btn:hover {
+            transform: scale(1.1);
+        }
+
+        footer {
+            background: white;
+            padding: 0.8rem;
+            text-align: center;
+            font-size: 1rem;
+            border-top: 2px solid var(--primary-blue);
+            margin-top: auto;
+        }
+
+        .footer-text {
+            font-weight: 300; 
+            color: #333;
+        }
+
+        .hidden-section { display: none; }
+        
+        /* Discreet Floating buttons */
+        .floating-restore {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            z-index: 1001;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.7rem;
+            border-radius: 1rem;
+            opacity: 0.8;
+            font-weight: 900;
+        }
+
+        .score-board {
+            background: #000; 
+            color: #fff;
+            padding: 0.8rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            font-weight: 900;
+            border: 1px solid var(--primary-blue);
+        }
+    </style>
+</head>
+<body>
+
+    <header id="mainHeader">
+        <h1>Technical English Portal</h1>
+        <div class="controls">
+            <button class="btn btn-blue" onclick="adjustZoom(1.1)">Z+</button>
+            <button class="btn btn-blue" onclick="adjustZoom(0.9)">Z-</button>
+            <button class="btn btn-red" style="font-size: 0.65rem;" onclick="toggleHeader()">Hide</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside id="sidebar">
+            <div class="score-board">
+                <span style="color: #0f0;">C: <span id="correctScore">0</span></span> | 
+                <span style="color: #fff;">T: <span id="totalAttempted">0</span></span>
+            </div>
+            <button class="tab-btn active" onclick="switchTab('basic')">1. BASIC CONCEPTS</button>
+            <button class="tab-btn" onclick="switchTab('punctuation')">2. PUNCTUATION</button>
+            <button class="tab-btn" onclick="switchTab('parts')">3. PARTS OF SPEECH</button>
+            <button class="tab-btn" onclick="switchTab('technical')">4. TECH WRITING</button>
+            <button class="tab-btn" style="background: #ffc107; color: #000; border: 1px solid #000;" onclick="switchTab('random')">🎲 CHALLENGE</button>
+            
+            <hr style="width:100%; margin: 0.5rem 0; border: 0.5px solid #333;">
+            
+            <button class="btn btn-red" style="font-size: 0.75rem;" onclick="resetAll()">RESET</button>
+            <button class="btn btn-green" style="margin-top: 0.3rem; font-size: 0.65rem;" onclick="toggleSidebar()">HIDE SIDEBAR</button>
+        </aside>
+
+        <main class="main-content" id="questionArea">
+            <!-- Questions injected here -->
+        </main>
+    </div>
+
+    <button id="restoreHeader" class="btn btn-green floating-restore hidden-section" onclick="toggleHeader()">SHOW HEADER</button>
+    <button id="restoreSidebar" class="btn btn-blue floating-restore hidden-section" style="bottom: 3rem;" onclick="toggleSidebar()">SHOW SIDEBAR</button>
+
+    <footer>
+        <div class="footer-text">All rights are reserved to Dr. Mazen Badawy – Doctorate of English Teaching & Testing</div>
+    </footer>
+
+    <script>
+        // Data containing 120 questions across 4 categories
+        const questionsData = {
+            basic: [
+                { q: "What is the main purpose of an abstract?", a: "To summarize the entire report briefly", o: ["To summarize the entire report briefly", "To list all sources in detail", "To explain formatting rules clearly", "To show raw numerical data"] },
+                { q: "An executive summary is mainly prepared for:", a: "Business and professional stakeholders", o: ["Academic research journal readers", "Business and professional stakeholders", "Primary school language learners", "Personal online blog visitors"] },
+                { q: "The table of contents allows readers to:", a: "Locate report sections quickly", o: ["Check grammar accuracy carefully", "Locate report sections quickly", "Evaluate research reliability", "Improve vocabulary knowledge"] },
+                { q: "The introduction section usually contains:", a: "Background and research objectives", o: ["Raw data and calculations", "Background and research objectives", "Complete bibliography entries", "Page numbering formats"] },
+                { q: "The body of a technical report should:", a: "Present data and detailed analysis", o: ["Present data and detailed analysis", "Include only personal opinions", "Repeat abstract statements", "Avoid structured headings"] },
+                { q: "The conclusion section mainly aims to:", a: "Summarize key findings clearly", o: ["Introduce unrelated new topics", "Summarize key findings clearly", "Add supporting raw data", "Explain citation rules"] },
+                { q: "Recommendations in reports are:", a: "Suggested actions based on results", o: ["Required in all academic essays", "Personal views without evidence", "Suggested actions based on results", "Repeated introduction points"] },
+                { q: "The references section is used to:", a: "Show sources used in writing", o: ["Show sources used in writing", "List experimental procedures", "Present graphs and figures", "Describe research objectives"] },
+                { q: "Appendices generally include:", a: "Supporting materials and raw data", o: ["Brief research summaries", "Supporting materials and raw data", "Author contact information", "Formatting instructions"] },
+                { q: "Formatting guidelines usually control:", a: "Font style and page layout", o: ["Font style and page layout", "Research topic selection", "Personal writing opinions", "Classroom teaching methods"] },
+                { q: "The methodology section explains:", a: "Research procedures and methods", o: ["Research procedures and methods", "Final conclusions only", "Personal background details", "Complete citation styles"] },
+                { q: "The results and discussion section focuses on:", a: "Data presentation and interpretation", o: ["Data presentation and interpretation", "Grammar correction rules", "Abstract writing techniques", "Reference organization methods"] },
+                { q: "Technical writing should be:", a: "Precise and professionally written", o: ["Emotional and highly descriptive", "Informal and conversational", "Precise and professionally written", "Creative and imaginative"] },
+                { q: "Conciseness in writing means:", a: "Expressing ideas clearly and briefly", o: ["Using difficult vocabulary terms", "Expressing ideas clearly and briefly", "Writing long detailed paragraphs", "Avoiding technical language"] },
+                { q: "Plagiarism occurs when someone:", a: "Copies work without proper citation", o: ["Designs tables and diagrams", "Uses original personal ideas", "Copies work without proper citation", "Revises drafts carefully"] },
+                { q: "Data integrity requires researchers to:", a: "Present information honestly and accurately", o: ["Modify numbers for better results", "Present information honestly and accurately", "Ignore unexpected outcomes", "Reduce the number of tables"] },
+                { q: "IEEE and APA are examples of:", a: "Common academic citation styles", o: ["Statistical analysis software", "Common academic citation styles", "Engineering laboratory tools", "Graphic design applications"] },
+                { q: "Proofreading a report helps to:", a: "Improve grammar and readability", o: ["Add more experimental results", "Improve grammar and readability", "Increase the report length", "Change research objectives"] },
+                { q: "Peer review is important because it:", a: "Provides feedback for improvement", o: ["Adds unnecessary complexity", "Provides feedback for improvement", "Replaces the conclusion section", "Removes citation requirements"] },
+                { q: "Oral presentations should:", a: "Summarize key points effectively", o: ["Read the report word by word", "Avoid visual support tools", "Summarize key points effectively", "Ignore audience questions"] },
+                { q: "Which part of a report lists technical terms?", a: "The Glossary section of the report", o: ["The Glossary section of the report", "The Bibliography at the end", "The Abstract on the first page", "The Appendix at the very back"] },
+                { q: "The primary audience for a technical report is:", a: "Decision makers and specialists", o: ["Decision makers and specialists", "Random people on social media", "Primary school student groups", "Fictional characters in novels"] },
+                { q: "A cover letter for a report is also called:", a: "A letter of transmittal", o: ["A letter of transmittal", "A personal invitation card", "A research grant application", "A formal apology document"] },
+                { q: "Objective writing avoids using:", a: "Personal bias and emotions", o: ["Personal bias and emotions", "Technical terms and jargon", "Graphs and numerical data", "Headings and sub-headings"] },
+                { q: "The 'Front Matter' of a report includes:", a: "Title page and table of contents", o: ["Title page and table of contents", "Raw data and raw calculations", "References and bibliography", "Conclusion and future work"] },
+                { q: "Reliability in research refers to:", a: "Consistency of the results", o: ["Consistency of the results", "The length of the final paper", "The number of images used", "The font style of the text"] },
+                { q: "A feasibility study determines if:", a: "A project is practical to do", o: ["A project is practical to do", "The author is famous enough", "The report has enough colors", "The bibliography is very long"] },
+                { q: "Graphs should be used when:", a: "Showing trends or comparisons", o: ["Showing trends or comparisons", "Explaining personal feelings", "Listing names of employees", "Describing a beautiful scene"] },
+                { q: "The back matter usually contains:", a: "Appendices and references", o: ["Appendices and references", "The abstract and summary", "The introduction and goals", "The methodology and tools"] },
+                { q: "Technical reports are different from essays because:", a: "They are highly structured and factual", o: ["They are highly structured and factual", "They focus on creative fiction", "They never use any numbered lists", "They are always written in red"] }
+            ],
+            punctuation: [
+                { q: "Why is correct punctuation important in technical writing?", a: "It helps convey meaning clearly", o: ["It makes writing longer and detailed", "It helps convey meaning clearly", "It replaces technical vocabulary", "It reduces the number of sentences"] },
+                { q: "Incorrect punctuation may cause:", a: "Confusion and misinterpretation", o: ["Clear interpretation of ideas", "Improved reader understanding", "Confusion and misinterpretation", "Faster writing completion"] },
+                { q: "Capital letters are required for:", a: "Proper nouns and names", o: ["Common everyday nouns", "Proper nouns and names", "Regular action verbs", "Short connecting words"] },
+                { q: "Acronyms such as 'NASA' are usually written in:", a: "Capital letters", o: ["Lowercase letters only", "Italic font style", "Capital letters", "Quotation marks"] },
+                { q: "Titles and headings should follow:", a: "Consistent capitalization rules", o: ["Random capitalization styles", "Consistent capitalization rules", "Informal texting language", "Abbreviated sentence forms"] },
+                { q: "A period (.) is mainly used to:", a: "End a complete sentence", o: ["Join two equal clauses", "End a complete sentence", "Introduce a detailed list", "Show omitted words"] },
+                { q: "A comma (,) is commonly used to:", a: "Separate items in a list", o: ["Separate items in a list", "End independent clauses", "Replace parentheses", "Show strong contrast"] },
+                { q: "A colon (:) is often used to:", a: "Introduce lists or explanations", o: ["Indicate possession", "Introduce lists or explanations", "Join short sentences", "Show missing information"] },
+                { q: "A semicolon (;) is used to:", a: "Separate closely related clauses", o: ["Separate closely related clauses", "End short simple sentences", "Replace question marks", "Indicate plural forms"] },
+                { q: "An apostrophe (‘) is used to show:", a: "Possession or contraction", o: ["Sentence completion", "Possession or contraction", "List introduction", "Strong separation"] },
+                { q: "Quotation marks (“ ”) are used to:", a: "Indicate direct speech", o: ["Highlight section headings", "Indicate direct speech", "Separate list items", "Show mathematical values"] },
+                { q: "Parentheses ( ) are commonly used to:", a: "Add extra information", o: ["Add extra information", "End formal letters", "Replace commas entirely", "Introduce conclusions"] },
+                { q: "A hyphen (-) is mainly used to:", a: "Join words in compounds", o: ["Join words in compounds", "End a paragraph", "Replace quotation marks", "Separate large sections"] },
+                { q: "A dash (—) is often used to:", a: "Indicate strong interruption", o: ["Indicate strong interruption", "Show word possession", "Separate list elements", "Mark abbreviations"] },
+                { q: "An ellipsis (…) shows:", a: "Omitted or missing words", o: ["Complete final thoughts", "Omitted or missing words", "Strong emphasis points", "Possessive relationships"] },
+                { q: "A slash (/) is commonly used to:", a: "Separate alternatives", o: ["Separate alternatives", "End formal documents", "Replace capital letters", "Introduce explanations"] },
+                { q: "Capitalization is especially important for:", a: "Technical terms and symbols", o: ["Technical terms and symbols", "Informal spoken language", "Everyday common objects", "Short prepositions only"] },
+                { q: "Using punctuation correctly helps to:", a: "Improve clarity and accuracy", o: ["Increase word count unnecessarily", "Improve clarity and accuracy", "Avoid writing introductions", "Remove technical terms"] },
+                { q: "Overusing punctuation can:", a: "Create reader confusion", o: ["Improve logical flow", "Clarify technical meaning", "Create reader confusion", "Strengthen formal tone"] },
+                { q: "In technical writing, punctuation should be:", a: "Accurate and consistent", o: ["Random and flexible", "Accurate and consistent", "Emotional and expressive", "Creative and decorative"] },
+                { q: "Which mark separates city and state?", a: "A comma placed between them", o: ["A comma placed between them", "A period placed between them", "A colon placed between them", "A hyphen placed between them"] },
+                { q: "A colon is used after a complete sentence to:", a: "Introduce a long block quote", o: ["Introduce a long block quote", "Ask a very difficult question", "End the entire report body", "Separate two unrelated ideas"] },
+                { q: "To show shared possession (A and B's):", a: "Add apostrophe to the last name", o: ["Add apostrophe to the last name", "Add apostrophe to both names", "Add apostrophe to the first name", "Use no apostrophes at all"] },
+                { q: "A semicolon can join two sentences if:", a: "They are closely related in idea", o: ["They are closely related in idea", "One is a question and one isn't", "They have different font styles", "They are in different languages"] },
+                { q: "Brackets [ ] are used in technical writing to:", a: "Insert comments in a quote", o: ["Insert comments in a quote", "Show the end of a paragraph", "Highlight the main title", "List the table of contents"] },
+                { q: "An exclamation mark (!) is usually:", a: "Avoided in technical reports", o: ["Avoided in technical reports", "Used after every single verb", "Required in methodology sections", "Placed inside every equation"] },
+                { q: "Which mark is used for a range (10–20)?", a: "An en-dash or a hyphen", o: ["An en-dash or a hyphen", "A full stop or a period", "A colon or a semicolon", "A comma or a slash"] },
+                { q: "The 'Oxford Comma' is placed:", a: "Before 'and' in a series", o: ["Before 'and' in a series", "At the very start of a page", "Inside a set of parentheses", "After the final period"] },
+                { q: "Direct questions must always end with:", a: "A standard question mark (?)", o: ["A standard question mark (?)", "A colon for explanation", "A comma for separation", "An apostrophe for possession"] },
+                { q: "In decimal numbers, English uses:", a: "A period (e.g., 5.50)", o: ["A period (e.g., 5.50)", "A comma (e.g., 5,50)", "A colon (e.g., 5:50)", "A dash (e.g., 5-50)"] }
+            ],
+            parts: [
+                { q: "In 'The engineer designed the circuit,' engineer is a:", a: "Noun naming a person", o: ["Verb expressing action", "Noun naming a person", "Adjective describing design", "Adverb modifying designed"] },
+                { q: "In 'The bridge supports heavy loads,' bridge is a:", a: "Noun naming a structure", o: ["Noun naming a structure", "Verb showing action", "Adjective describing loads", "Adverb modifying supports"] },
+                { q: "In 'The mechanical system is efficient,' mechanical is a:", a: "Adjective describing system", o: ["Verb showing condition", "Noun naming equipment", "Adjective describing system", "Adverb modifying efficient"] },
+                { q: "In 'The technician quickly fixed the motor,' quickly is a:", a: "Adverb modifying fixed", o: ["Noun naming a method", "Adjective describing motor", "Adverb modifying fixed", "Verb expressing action"] },
+                { q: "In 'The software runs smoothly,' runs is a:", a: "Verb expressing action", o: ["Noun naming process", "Verb expressing action", "Adjective describing software", "Preposition showing relation"] },
+                { q: "In 'The cables are under the floor,' under is a:", a: "Preposition showing relationship", o: ["Verb indicating movement", "Noun naming location", "Preposition showing relationship", "Adjective describing cables"] },
+                { q: "In 'The supervisor approved the design because it was safe,' because is a:", a: "Conjunction joining clauses", o: ["Preposition of place", "Conjunction joining clauses", "Adverb modifying approved", "Interjection expressing feeling"] },
+                { q: "In 'Wow, the prototype works perfectly!' Wow is a:", a: "Interjection showing emotion", o: ["Noun naming reaction", "Verb expressing action", "Interjection showing emotion", "Adjective describing prototype"] },
+                { q: "In 'The engineer tested the device and recorded the results,' and is a:", a: "Conjunction joining actions", o: ["Conjunction joining actions", "Preposition of direction", "Adverb modifying tested", "Pronoun replacing device"] },
+                { q: "In 'Sarah presented her project,' her is a:", a: "Pronoun replacing noun", o: ["Noun naming person", "Verb showing action", "Pronoun replacing noun", "Adjective describing project"] },
+                { q: "In 'The voltage increased significantly,' significantly is a:", a: "Adverb modifying increased", o: ["Adjective describing voltage", "Adverb modifying increased", "Noun naming measurement", "Conjunction linking ideas"] },
+                { q: "In 'The steel structure is strong,' strong is a:", a: "Adjective describing structure", o: ["Noun naming material", "Verb expressing state", "Adjective describing structure", "Adverb modifying is"] },
+                { q: "In 'They installed the software carefully,' installed is a:", a: "Verb expressing action", o: ["Verb expressing action", "Noun naming process", "Adjective describing software", "Preposition showing place"] },
+                { q: "In 'The report explains the results clearly,' report is a:", a: "Noun naming a document", o: ["Adverb modifying explains", "Noun naming a document", "Verb expressing action", "Conjunction joining ideas"] },
+                { q: "In 'The sensor detected high pressure,' pressure is a:", a: "Noun naming a concept", o: ["Verb expressing action", "Noun naming a concept", "Adjective describing sensor", "Adverb modifying detected"] },
+                { q: "In 'The machine operates very efficiently,' very is a:", a: "Adverb modifying efficiently", o: ["Adverb modifying efficiently", "Adjective describing machine", "Noun naming intensity", "Preposition showing relation"] },
+                { q: "In 'The engineer checked the system before operation,' before is a:", a: "Preposition showing time", o: ["Noun naming sequence", "Preposition showing time", "Verb expressing action", "Interjection showing surprise"] },
+                { q: "In 'The components were damaged during transport,' during is a:", a: "Preposition showing time", o: ["Preposition showing time", "Adverb modifying damaged", "Conjunction joining clauses", "Adjective describing transport"] },
+                { q: "In 'This device improves performance,' This is a:", a: "Pronoun replacing noun", o: ["Verb expressing action", "Pronoun replacing noun", "Adverb modifying improves", "Preposition of direction"] },
+                { q: "In 'The engineers analyzed the data thoroughly,' thoroughly is a:", a: "Adverb modifying analyzed", o: ["Noun naming method", "Verb expressing action", "Adverb modifying analyzed", "Adjective describing data"] },
+                { q: "In 'The large turbine rotated,' the word large is a:", a: "Adjective describing turbine", o: ["Adjective describing turbine", "Noun naming the size", "Verb showing movement", "Adverb modifying rotated"] },
+                { q: "In 'He will repair the pump soon,' the word will is a:", a: "Helping verb showing future", o: ["Helping verb showing future", "Main noun of the sentence", "Adjective describing pump", "Preposition of direction"] },
+                { q: "In 'The current flows through the wire,' through is a:", a: "Preposition showing path", o: ["Preposition showing path", "Verb showing movement", "Noun naming a location", "Adverb modifying flows"] },
+                { q: "In 'The oil or the water is leaking,' the word or is a:", a: "Conjunction showing choice", o: ["Conjunction showing choice", "Preposition of location", "Pronoun replacing a noun", "Verb showing a state"] },
+                { q: "In 'The metal expands when heated,' expands is a:", a: "Verb expressing action", o: ["Verb expressing action", "Noun naming a physical law", "Adjective describing metal", "Adverb modifying heated"] },
+                { q: "In 'The solar panel is extremely hot,' extremely is a:", a: "Adverb modifying hot", o: ["Adverb modifying hot", "Adjective describing panel", "Noun naming temperature", "Verb showing a condition"] },
+                { q: "In 'It measures the temperature,' the word It is a:", a: "Pronoun replacing a noun", o: ["Pronoun replacing a noun", "Noun naming a machine", "Verb showing an action", "Adjective describing heat"] },
+                { q: "In 'The small gears grind slowly,' the word slowly is a:", a: "Adverb modifying grind", o: ["Adverb modifying grind", "Adjective describing gears", "Noun naming the speed", "Verb showing movement"] },
+                { q: "In 'Between the two supports, there is a beam,' Between is a:", a: "Preposition showing place", o: ["Preposition showing place", "Conjunction joining ideas", "Adverb modifying there", "Noun naming a gap"] },
+                { q: "In 'Finally, the project was finished,' Finally is a:", a: "Adverb showing sequence", o: ["Adverb showing sequence", "Adjective describing project", "Noun naming the end", "Verb showing completion"] }
+            ],
+            technical: [
+                { q: "Standard reports must be written in:", a: "Professional objective language", o: ["Informal slang language", "Professional objective language", "Personal poetic language", "Secret coded language"] },
+                { q: "The passive voice is often used to:", a: "Focus on the action performed", o: ["Make the writer sound angry", "Focus on the action performed", "Add more adjectives", "Reduce the page count"] },
+                { q: "An instruction manual should use:", a: "Imperative verbs and steps", o: ["Vague stories and myths", "Imperative verbs and steps", "Complex literary metaphors", "Emotional personal diary entries"] },
+                { q: "Peer editing mainly helps to:", a: "Identify errors and clarify logic", o: ["Copy someone else's idea", "Identify errors and clarify logic", "Change the research topic", "Avoid writing the summary"] },
+                { q: "Effective headings should be:", a: "Brief and highly descriptive", o: ["Long and confusing sentences", "Brief and highly descriptive", "Random numbers and symbols", "Hidden from the reader"] },
+                { q: "Graphs must always include:", a: "Clear labels and axis titles", o: ["Hidden data points", "Clear labels and axis titles", "Incorrect numerical values", "Abstract colorful paintings"] },
+                { q: "A laboratory report records:", a: "Methods and experimental results", o: ["Daily personal feelings", "Methods and experimental results", "Future weather predictions", "Shopping list items"] },
+                { q: "Clarity in writing means:", a: "Ideas are easy to understand", o: ["Using the longest words possible", "Ideas are easy to understand", "Hiding the main conclusion", "Writing in a foreign script"] },
+                { q: "A proposal is written to:", a: "Request approval for projects", o: ["Summarize a finished project", "Request approval for projects", "Criticize other researchers", "Delete existing database records"] },
+                { q: "Which is a professional closing?", a: "Yours sincerely,", o: ["See ya later!", "Yours sincerely,", "Maybe talk soon.", "Sent from my phone."] },
+                { q: "Technical English is used in:", a: "Engineering and technology", o: ["Cooking competition shows", "Engineering and technology", "Writing fictional novels", "Daily casual conversations"] },
+                { q: "Summarizing involves:", a: "Shortening long information", o: ["Expanding one word to ten", "Shortening long information", "Deleting all the results", "Adding fake data points"] },
+                { q: "Consistency in style means:", a: "Using same fonts and formats", o: ["Changing layout on every page", "Using same fonts and formats", "Using different languages", "Mixing formal and informal"] },
+                { q: "A feasibility report checks:", a: "If a project can be done", o: ["The history of the earth", "If a project can be done", "How many people like blue", "The price of groceries"] },
+                { q: "Safety warnings should be:", a: "Highly visible and clear", o: ["Hidden in small footnotes", "Highly visible and clear", "Written as a long poem", "Optional for the reader"] },
+                { q: "Numbered lists are used for:", a: "Sequential steps or rankings", o: ["Naming random friends", "Sequential steps or rankings", "Writing a formal letter", "Adding page numbers only"] },
+                { q: "Bullet points are used for:", a: "Non-sequential items or lists", o: ["Starting every sentence", "Non-sequential items or lists", "Marking the end of a page", "Calculating math equations"] },
+                { q: "Professional emails should:", a: "Have a clear subject line", o: ["Be 50 pages long", "Have a clear subject line", "Contain many emojis", "Be sent without a name"] },
+                { q: "Brainstorming is used to:", a: "Generate ideas for writing", o: ["Stop a project immediately", "Generate ideas for writing", "Correct spelling mistakes", "Print the final copy"] },
+                { q: "A glossary is a list of:", a: "Definitions for technical terms", o: ["Names of the authors", "Definitions for technical terms", "All the used equipment", "Every word in the report"] },
+                { q: "In a formal report, avoid using:", a: "Contractions like 'don't'", o: ["Contractions like 'don't'", "Numbered list formats", "Tables and figure titles", "The third person perspective"] },
+                { q: "Visual aids like pie charts show:", a: "Parts of a whole percentage", o: ["Parts of a whole percentage", "Trends over many years", "Geographic locations only", "Step-by-step instructions"] },
+                { q: "The tone of technical writing is:", a: "Neutral and professional", o: ["Neutral and professional", "Funny and entertaining", "Aggressive and demanding", "Sarcastic and humorous"] },
+                { q: "Paraphrasing means to:", a: "Rewrite in your own words", o: ["Rewrite in your own words", "Copy the text exactly", "Delete half the sentence", "Use bold font on every word"] },
+                { q: "A white paper is used to:", a: "Explain a technical concept", o: ["Explain a technical concept", "List employees' birthdays", "Publish personal poetry", "Draw sketches of machines"] },
+                { q: "What does 'SME' stand for?", a: "Subject Matter Expert", o: ["Subject Matter Expert", "Simple Machine Engine", "Standard Metal Element", "Small Media Environment"] },
+                { q: "User personas help writers:", a: "Understand the target reader", o: ["Understand the target reader", "Select the font color", "Calculate the project cost", "Repair broken machinery"] },
+                { q: "An index is located:", a: "At the end of the document", o: ["At the end of the document", "Before the title page", "Inside the introduction", "On the cover of the book"] },
+                { q: "A revision history table shows:", a: "Changes made to the draft", o: ["Changes made to the draft", "The names of all readers", "The cost of the printing", "The history of the company"] },
+                { q: "Technical writers use 'Active Voice' to:", a: "Identify who does the action", o: ["Identify who does the action", "Hide the person responsible", "Make the sentence longer", "Sound more confusing"] }
+            ]
+        };
+
+        // State Management
+        let currentZoom = 1;
+        let score = 0;
+        let attempted = 0;
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function adjustZoom(factor) {
+            currentZoom *= factor;
+            document.documentElement.style.fontSize = (18 * currentZoom) + "px";
+        }
+
+        function toggleHeader() {
+            const h = document.getElementById('mainHeader');
+            const r = document.getElementById('restoreHeader');
+            h.classList.toggle('hidden-section');
+            r.classList.toggle('hidden-section');
+        }
+
+        function toggleSidebar() {
+            const s = document.getElementById('sidebar');
+            const r = document.getElementById('restoreSidebar');
+            s.classList.toggle('hidden');
+            r.classList.toggle('hidden-section');
+        }
+
+        function resetAll() {
+            score = 0; attempted = 0; updateScoreUI(); switchTab('basic');
+        }
+
+        function updateScoreUI() {
+            document.getElementById('correctScore').innerText = score;
+            document.getElementById('totalAttempted').innerText = attempted;
+        }
+
+        function handleAnswer(btn, isCorrect) {
+            if (btn.parentElement.classList.contains('answered')) return;
+            attempted++;
+            btn.parentElement.classList.add('answered');
+            const siblings = btn.parentElement.querySelectorAll('.option-btn');
+            siblings.forEach(b => b.disabled = true);
+            if (isCorrect) {
+                score++; btn.classList.add('correct');
+            } else {
+                btn.classList.add('incorrect');
+                siblings.forEach(b => { if (b.dataset.correct === "true") b.classList.add('correct'); });
+            }
+            updateScoreUI();
+        }
+
+        function renderQuestions(questions, title) {
+            const area = document.getElementById('questionArea');
+            area.innerHTML = `<h2>${title}</h2>`;
+            questions.forEach((q, idx) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                const qText = document.createElement('div');
+                qText.className = 'question-text';
+                qText.innerText = `${idx + 1}. ${q.q}`;
+                const grid = document.createElement('div');
+                grid.className = 'options-grid';
+                const shuffledOpts = shuffleArray([...q.o]);
+                shuffledOpts.forEach(opt => {
+                    const b = document.createElement('button');
+                    b.className = 'option-btn';
+                    b.innerText = opt;
+                    b.dataset.correct = (opt === q.a);
+                    b.onclick = () => handleAnswer(b, opt === q.a);
+                    grid.appendChild(b);
+                });
+                card.appendChild(qText); card.appendChild(grid);
+                area.appendChild(card);
+            });
+            window.scrollTo(0,0);
+        }
+
+        function startChallenge(total) {
+            const randomSet = [];
+            const cats = ['basic', 'punctuation', 'parts', 'technical'];
+            const baseCount = Math.floor(total / cats.length);
+            let remainder = total % cats.length;
+            cats.forEach(cat => {
+                const takeCount = baseCount + (remainder > 0 ? 1 : 0);
+                if (remainder > 0) remainder--;
+                const sub = shuffleArray([...questionsData[cat]]).slice(0, takeCount);
+                randomSet.push(...sub);
+            });
+            renderQuestions(shuffleArray(randomSet), `🎲 CHALLENGE: ${total} QUESTIONS`);
+        }
+
+        function renderChallengeSelection() {
+            const area = document.getElementById('questionArea');
+            area.innerHTML = `
+                <div class="selection-container">
+                    <h2>RANDOM CHALLENGE</h2>
+                    <div class="selection-grid">
+                        <button class="choice-btn" onclick="startChallenge(6)">6 <span>MINI</span></button>
+                        <button class="choice-btn" onclick="startChallenge(12)">12 <span>MID</span></button>
+                        <button class="choice-btn" style="background: var(--danger-red);" onclick="startChallenge(30)">30 <span>MAX</span></button>
+                    </div>
+                </div>
+            `;
+            window.scrollTo(0,0);
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            const btnArr = Array.from(document.querySelectorAll('.tab-btn'));
+            const btn = btnArr.find(b => {
+                const clickAttr = b.getAttribute('onclick');
+                return clickAttr && clickAttr.includes(tabId);
+            });
+            if(btn) btn.classList.add('active');
+            if (tabId === 'random') renderChallengeSelection();
+            else renderQuestions(questionsData[tabId], tabId.toUpperCase().replace('_',' ') + " - FULL SET");
+        }
+
+        window.onload = () => switchTab('basic');
+    </script>
+</body>
+</html>
